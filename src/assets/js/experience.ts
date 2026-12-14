@@ -2,6 +2,18 @@ import type { Localized, Experience } from '../../types/data'
 
 const experience: Localized<Experience> = {esp: [
   {
+  img:'/experience/evoting.jpg',
+  role:'Desarrolladora Full Stack Junior',
+  place: 'EVoting Global',
+  time:'Nov 2025 - Actualidad',
+  color:'#e0ecfd',
+  tasks: [
+    'Mantención y mejora de las plataformas de la empresa, y desarrollo de nuevas funcionalidades con TypeScript, Scala, Node.js, MongoDB y PostgreSQL.',
+    'Trabajo colaborativo dentro del equipo de desarrollo y en estrecha coordinación con QA, asegurando la calidad de cada entrega.',
+    'Integración de herramientas de IA como Claude en el flujo de trabajo, agilizando el desarrollo, la revisión de código y la resolución de problemas.',
+    'Control de versiones con Git y GitHub, trabajando con ramas y pull requests para mantener un código ordenado y trazable.'
+  ]
+  }, {
   img:'/experience/globant.png',
   role:'Pasante Test Automation Engineer',
   place: 'Globant',
@@ -18,10 +30,22 @@ const experience: Localized<Experience> = {esp: [
   }
   ],
   eng: [{
+  img:'/experience/evoting.jpg',
+  role:'Junior Full Stack Developer',
+  place: 'EVoting Global',
+  time:'November 2025 - Present',
+  color:'#e0ecfd',
+  tasks: [
+    "Maintenance and improvement of the company's platforms, and development of new features using TypeScript, Scala, Node.js, MongoDB and PostgreSQL.",
+    'Collaborative work within the development team and in close coordination with QA, ensuring the quality of every release.',
+    'Integration of AI tools such as Claude into the workflow, speeding up development, code review and problem solving.',
+    'Version control with Git and GitHub, working with branches and pull requests to keep the codebase organized and traceable.'
+  ]
+  }, {
   img:'/experience/globant.png',
   role:'Test Automation Engineer Intern',
   place: 'Globant',
-  time:'Agosto 2025 - Septiembre 2025',
+  time:'August 2025 - September 2025',
   color:'#dffcd4ff',
   tasks: ['Participation in talks about multidisciplinary IT teams, gaining an understanding of different roles and the full development lifecycle.', 'Applied automated UI tests on an e-commerce site using Playwright, Python, and Behave with a BDD approach.', 'Executed REST API tests using Bruno and JavaScript, validating endpoints, responses, and error handling.']
   }, {

@@ -371,6 +371,11 @@ hr{
 #expCard {
  position : relative;
 
+  /* La descripción desplegada puede ser más alta que la tarjeta: que quede sobre las tarjetas vecinas */
+  &:hover {
+    z-index: 2;
+  }
+
   img {
   width:100%;
   height: 100%;
