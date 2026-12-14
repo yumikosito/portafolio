@@ -4,8 +4,8 @@ import { usePortfolio } from '../../contexts/portfolioContext'
 import type { Lang } from '../../types/data'
 
 const softSkills: Record<Lang, string[]> = {
-  esp: ['Trabajo en Equipo', 'Empática', 'Activa para resolución de problemas', 'Buenas habilidades comunicativas', 'Adaptabilidad frente a los cambios', 'Proactiva', 'Trabajo bajo condiciones exigentes'],
-  eng: ['Teamwork', 'Empathic', 'Active for problem solving', 'Good communication skills', 'Adaptability to changes', 'Proactive', 'Working under demanding conditions'],
+  esp: ['Trabajo en equipo', 'Empatía', 'Resolución de problemas', 'Comunicación efectiva', 'Adaptabilidad al cambio', 'Proactividad', 'Trabajo bajo presión'],
+  eng: ['Teamwork', 'Empathy', 'Problem solving', 'Effective communication', 'Adaptability', 'Proactivity', 'Working under pressure'],
 }
 
 const SoftSkills = () => {
