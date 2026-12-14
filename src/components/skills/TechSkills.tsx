@@ -1,18 +1,17 @@
 import type { CSSProperties } from 'react'
 import type { IconType } from 'react-icons'
 import { Col, Container, Row } from 'react-bootstrap'
-import { FaBootstrap, FaHtml5, FaCss3Alt, FaReact, FaGitAlt, FaNode, FaPython } from 'react-icons/fa'
+import { FaBootstrap, FaHtml5, FaCss3Alt, FaReact, FaGitAlt, FaNode, FaPython, FaAws, FaDocker } from 'react-icons/fa'
 import {
   SiJest, SiExpress, SiAdobephotoshop, SiCypress, SiSelenium, SiPostman, SiAppium,
   SiCucumber, SiPytest, SiTypescript, SiScala, SiMui, SiMongodb, SiBruno, SiClaude,
 } from 'react-icons/si'
 import { BiLogoPostgresql } from 'react-icons/bi'
 import { IoLogoFigma, IoLogoJavascript } from 'react-icons/io5'
-import { TbBrandOffice, TbBrandDjango, TbTestPipe, TbSql, TbRepeat, TbApi } from 'react-icons/tb'
+import { TbBrandOffice, TbBrandDjango, TbTestPipe, TbSql, TbRepeat, TbApi, TbTerminal2 } from 'react-icons/tb'
 import { RiTailwindCssFill } from 'react-icons/ri'
 import { AiOutlineApi } from 'react-icons/ai'
 import { DiScrum } from 'react-icons/di'
-import { RxDot } from 'react-icons/rx'
 import { useGetContext } from '../../contexts/getContext'
 import PlaywrightIcon from '../../assets/img/playwright.png'
 import BeautifulSoupLogo from '../../assets/img/bs.webp'
@@ -101,22 +100,33 @@ const categories: TechCategory[] = [
       { name: 'Scrum', icon: DiScrum, color: '#217379' },
     ],
   },
-  {
-    esp: 'Inteligencia artificial',
-    eng: 'Artificial Intelligence',
-    items: [
-      { name: 'Claude', icon: SiClaude, color: '#d97757' },
-    ],
-  },
 ]
 
-const qaPractices = {
-  esp: ['Pruebas funcionales', 'Pruebas manuales', 'Pruebas de UI y API', 'BDD', 'Detección temprana de defectos'],
-  eng: ['Functional testing', 'Manual testing', 'UI and API testing', 'BDD', 'Early defect detection'],
+/* Estas dos categorías van lado a lado en la misma fila desde tablet */
+const artificialIntelligence: TechCategory = {
+  esp: 'Inteligencia artificial',
+  eng: 'Artificial Intelligence',
+  items: [
+    { name: 'Claude', icon: SiClaude, color: '#d97757' },
+    { name: 'Claude Code', icon: TbTerminal2, color: '#d97757' },
+  ],
 }
 
-const TechItem = ({ name, icon: Icon, img, imgWidth = 70, color }: Tech) => (
-  <Col xs={6} md={4} lg={3} className='d-flex flex-column justify-content-center align-items-center pt-1'>
+const currentlyStudying: TechCategory = {
+  esp: 'Estudiando actualmente',
+  eng: 'Currently Studying',
+  items: [
+    { name: 'AWS CCP', icon: FaAws, color: '#ff9900' },
+    { name: 'Docker', icon: FaDocker, color: '#2496ed' },
+  ],
+}
+
+/** half: la categoría ocupa media fila, así que cada ícono toma el ancho de su nombre (sin cortarlo) en vez de una columna fija */
+const TechItem = ({ name, icon: Icon, img, imgWidth = 70, color, half = false }: Tech & { half?: boolean }) => (
+  <Col
+    xs={6} md={half ? 'auto' : 4} lg={half ? 'auto' : 3}
+    className={`d-flex flex-column justify-content-center align-items-center pt-1${half ? ' px-md-4 text-nowrap' : ''}`}
+  >
     {img
       ? <img src={img} className='techIcon' width={imgWidth} alt='' />
       : Icon && <Icon className='techIcon' size={60} style={{ '--hover-color': color } as CSSProperties} />}
@@ -144,11 +154,15 @@ const TechSkills = () => {
           ))}
 
           <hr />
-          <h3>{esp ? 'Prácticas QA' : 'QA Practices'}</h3>
-          <Row className='py-2 ps-4'>
-            {qaPractices[lang].map((practice) => (
-              <Col xs={12} md={6} xl={4} key={practice}>
-                <p><RxDot size={15} /> {practice}</p>
+          <Row className='px-0'>
+            {[artificialIntelligence, currentlyStudying].map((category, index) => (
+              <Col xs={12} md={6} key={category.eng} className={index > 0 ? 'sideDivider' : undefined}>
+                {/* En celular van una bajo la otra: separador horizontal; desde tablet, uno vertical (CSS) */}
+                {index > 0 && <hr className='d-md-none' />}
+                <h3>{category[lang]}</h3>
+                <Row className='justify-content-center py-2'>
+                  {category.items.map((tech) => <TechItem key={tech.name} {...tech} half />)}
+                </Row>
               </Col>
             ))}
           </Row>

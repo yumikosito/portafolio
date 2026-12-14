@@ -308,6 +308,24 @@ hr{
   margin: 1rem auto;
 }
 
+/* Separador vertical entre dos categorías en la misma fila, con el mismo estilo que los hr */
+@media (min-width: 768px) {
+  .sideDivider{
+    position: relative;
+    padding-left: 1.5rem;
+
+    &::before{
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10%;
+      bottom: 10%;
+      border-left: var(--greenColor) 0.3rem solid;
+      opacity: 0.25;
+    }
+  }
+}
+
 .vr{
   display:inline;
   height:80%;
