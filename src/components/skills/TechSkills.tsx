@@ -1,205 +1,155 @@
+import type { CSSProperties } from 'react'
+import type { IconType } from 'react-icons'
 import { Col, Container, Row } from 'react-bootstrap'
-import { FaBootstrap,FaHtml5, FaCss3Alt,FaReact,FaGitAlt, FaGithub, FaNode } from 'react-icons/fa'
-import { SiReactbootstrap, SiAxios, SiJest, SiExpress, SiAdobephotoshop, SiCypress, SiSelenium, SiPostman, SiAppium, SiCucumber, SiPytest } from "react-icons/si";
-import { BiLogoPostgresql } from "react-icons/bi";
-import { IoLogoFigma, IoLogoJavascript } from "react-icons/io5";
-import { IoLogoWordpress } from "react-icons/io";
-import { TbBrandOffice } from "react-icons/tb";
-import { DiScrum } from "react-icons/di";
+import { FaBootstrap, FaHtml5, FaCss3Alt, FaReact, FaGitAlt, FaNode, FaPython } from 'react-icons/fa'
+import {
+  SiJest, SiExpress, SiAdobephotoshop, SiCypress, SiSelenium, SiPostman, SiAppium,
+  SiCucumber, SiPytest, SiTypescript, SiScala, SiMui, SiMongodb, SiBruno, SiClaude,
+} from 'react-icons/si'
+import { BiLogoPostgresql } from 'react-icons/bi'
+import { IoLogoFigma, IoLogoJavascript } from 'react-icons/io5'
+import { TbBrandOffice, TbBrandDjango, TbTestPipe, TbSql, TbRepeat, TbApi } from 'react-icons/tb'
+import { RiTailwindCssFill } from 'react-icons/ri'
+import { AiOutlineApi } from 'react-icons/ai'
+import { DiScrum } from 'react-icons/di'
+import { RxDot } from 'react-icons/rx'
 import { useGetContext } from '../../contexts/getContext'
-import InProgressSkills from './InProgressSkills';
 import PlaywrightIcon from '../../assets/img/playwright.png'
-import { TbBrandDjango } from "react-icons/tb";
+
+interface Tech {
+  name: string
+  /** Color de la marca al pasar el mouse */
+  color?: string
+  icon?: IconType
+  img?: string
+}
+
+interface TechCategory {
+  esp: string
+  eng: string
+  items: Tech[]
+}
+
+const categories: TechCategory[] = [
+  {
+    esp: 'Lenguajes de programación',
+    eng: 'Programming',
+    items: [
+      { name: 'JavaScript', icon: IoLogoJavascript, color: '#f1df39' },
+      { name: 'TypeScript', icon: SiTypescript, color: '#3178c6' },
+      { name: 'Python', icon: FaPython, color: '#3061a0' },
+      { name: 'Scala', icon: SiScala, color: '#dc322f' },
+      { name: 'SQL', icon: TbSql, color: '#e38c00' },
+      { name: 'HTML', icon: FaHtml5, color: '#df6b0c' },
+      { name: 'CSS', icon: FaCss3Alt, color: '#2e6aec' },
+    ],
+  },
+  {
+    esp: 'Frameworks y bases de datos',
+    eng: 'Frameworks and Databases',
+    items: [
+      { name: 'React', icon: FaReact, color: '#27bce9' },
+      { name: 'MUI', icon: SiMui, color: '#007fff' },
+      { name: 'Node.js', icon: FaNode, color: '#82ca47' },
+      { name: 'Express', icon: SiExpress, color: '#afafaf' },
+      { name: 'Django', icon: TbBrandDjango, color: '#167958' },
+      { name: 'Tailwind', icon: RiTailwindCssFill, color: '#3bd5e0' },
+      { name: 'Bootstrap', icon: FaBootstrap, color: '#701ddd' },
+      { name: 'PostgreSQL', icon: BiLogoPostgresql, color: '#4770c7' },
+      { name: 'MongoDB', icon: SiMongodb, color: '#47a248' },
+    ],
+  },
+  {
+    esp: 'Automatización de pruebas',
+    eng: 'Test Automation',
+    items: [
+      { name: 'Playwright', img: PlaywrightIcon },
+      { name: 'Cypress', icon: SiCypress, color: '#42f1cb' },
+      { name: 'Selenium', icon: SiSelenium, color: '#28db40' },
+      { name: 'Appium', icon: SiAppium, color: '#6946e9' },
+      { name: 'Cucumber', icon: SiCucumber, color: '#27bb4c' },
+      { name: 'Behave', icon: TbTestPipe, color: '#2e8b57' },
+      { name: 'Pytest', icon: SiPytest, color: '#b8dd30' },
+      { name: 'Jest', icon: SiJest, color: '#d84a31' },
+      { name: 'SuperTest', icon: TbApi, color: '#68027c' },
+    ],
+  },
+  {
+    esp: 'Pruebas de API',
+    eng: 'API Testing',
+    items: [
+      { name: 'Postman', icon: SiPostman, color: '#db7028' },
+      { name: 'Bruno', icon: SiBruno, color: '#f4aa41' },
+      { name: 'SuperTest', icon: TbApi, color: '#68027c' },
+      { name: 'Pytest', icon: SiPytest, color: '#b8dd30' },
+      { name: 'REST APIs', icon: AiOutlineApi, color: '#6ba539' },
+    ],
+  },
+  {
+    esp: 'Herramientas y metodologías',
+    eng: 'Tools and Methods',
+    items: [
+      { name: 'Git', icon: FaGitAlt, color: '#ec5813' },
+      { name: 'Figma', icon: IoLogoFigma, color: '#50db8a' },
+      { name: 'Photoshop', icon: SiAdobephotoshop, color: '#311b92' },
+      { name: 'Microsoft Office', icon: TbBrandOffice, color: '#e95d0b' },
+      { name: 'Agile', icon: TbRepeat, color: '#1fa3a3' },
+      { name: 'Scrum', icon: DiScrum, color: '#217379' },
+    ],
+  },
+  {
+    esp: 'Inteligencia artificial',
+    eng: 'Artificial Intelligence',
+    items: [
+      { name: 'Claude', icon: SiClaude, color: '#d97757' },
+    ],
+  },
+]
+
+const qaPractices = {
+  esp: ['Pruebas funcionales', 'Pruebas manuales', 'Pruebas de UI y API', 'BDD', 'Detección temprana de defectos'],
+  eng: ['Functional testing', 'Manual testing', 'UI and API testing', 'BDD', 'Early defect detection'],
+}
+
+const TechItem = ({ name, icon: Icon, img, color }: Tech) => (
+  <Col xs={6} md={4} lg={3} className='d-flex flex-column justify-content-center align-items-center pt-1'>
+    {img
+      ? <img src={img} className='techIcon' width={70} alt='' />
+      : Icon && <Icon className='techIcon' size={60} style={{ '--hover-color': color } as CSSProperties} />}
+    <p className='iconTextTech'>{name}</p>
+  </Col>
+)
 
 const TechSkills = () => {
   const { esp } = useGetContext()
+  const lang = esp ? 'esp' : 'eng'
+
   return (
     <div>
       <Container className='my-2 py-3' id='techSkills'>
-        <h2>- {esp ?  'Stack Tecnológico':'Tech stack'}</h2>
+        <h2>- {esp ? 'Stack Tecnológico' : 'Tech stack'}</h2>
         <Row className='my-2 py-2 ps-4 d-flex'>
-
-          <h3>Frontend</h3>
-          <Row className='justify-content-center py-2'>
-            <Col xs={6} md={3}  className='d-flex flex-column justify-content-center align-items-center pt-1'>
-              <FaHtml5 className='animatedIconHTML' size={60}/>
-              <p className='iconTextTech'>Html 5</p>
-            </Col>
-
-            <Col xs={6}  md={3}   className='d-flex flex-column justify-content-center align-items-center pt-1'>
-              <FaCss3Alt className='animatedIconCSS' size={60}/>
-              <p className='iconTextTech'>CSS 3</p>
-            </Col>
-            <Col xs={6}  md={3} className='d-flex flex-column justify-content-center align-items-center pt-1'>
-              <IoLogoJavascript className='animatedIconJavascript' size={60}/>
-             <p className='iconTextTech'>JavaScript</p>
-            </Col>
-            <Col xs={6}  md={3}  className='d-flex flex-column justify-content-center align-items-center pt-1' >
-              <FaBootstrap className='animatedIconBootstrap' size={60}/>
-              <p className='iconTextTech'>Bootstrap</p>
-            </Col>
-        
-            <Col xs={6}  md={3}  className='d-flex flex-column justify-content-center align-items-center pt-1'>
-              <FaReact className='animatedIconReact' size={60}/>
-              <p className='iconTextTech'>React</p>
-            </Col>
-
-            <Col xs={6}  md={3}  className='d-flex flex-column justify-content-center align-items-center pt-1'>
-              <IoLogoWordpress className='animatedIconWordpress' size={60}/>
-             <p className='iconTextTech'>Wordpress</p>
-            </Col>
-            <Col xs={6}  md={3}  className='d-flex flex-column justify-content-center align-items-center pt-1'>
-              <SiAxios className='animatedIconAxios' size={60}/>
-              <p className='iconTextTech'>Axios</p>
-            </Col>
-            <Col xs={6} md={3}   className='d-flex flex-column justify-content-center align-items-center pt-1'>
-              <SiReactbootstrap className='animatedIconReactB' size={60}/>
-             <p className='iconTextTech'>React Bootstrap</p>
-            </Col>
-          </Row>
-
-          <hr/>
-          
-          <Row className='d-flex justify-content-between my-4' >
-            <Col xs={12} lg={6} className='my-2'>
-              <h3>Backend</h3>
-              <Row className='d-flex justify-content-around'>
-                <Col xs={6} md={4}  className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <FaNode className='animatedIconNode' size={60}/>
-                  <p className='iconTextTech'>Node.js</p>
-                </Col>
-                <Col xs={6} md={4}  className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <SiExpress className='animatedIconExpress' size={60}/>
-                  <p className='iconTextTech'>Express.js</p>
-                </Col>
-                <Col xs={6} md={4} className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <TbBrandDjango className='animatedIconDjango' size={60}/>
-                  <p className='iconTextTech'>Django</p>
-                </Col>
+          {categories.map((category, index) => (
+            <div key={category.eng}>
+              {index > 0 && <hr />}
+              <h3>{category[lang]}</h3>
+              <Row className='justify-content-center py-2'>
+                {category.items.map((tech) => <TechItem key={tech.name} {...tech} />)}
               </Row>
-            </Col>
+            </div>
+          ))}
 
-             <Col xs={1} className='vr d-none d-lg-block'></Col>
-
-            <Col xs={12} sm={6} lg={5} className='my-2' >
-              <h3>{esp ? 'Bases de datos':'Databases'}</h3>
-              <Row className='d-flex justify-content-around'>
-                <Col xs={12} className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <BiLogoPostgresql className='animatedIconPostgreSQL' size={60}/>
-                  <p className='iconTextTech'>PostgreSQL</p>
-                </Col>
-              </Row>
-            </Col>
-
-          </Row>
-          <hr/>
-          <Row>
-            <Col xs={12} className='my-2' >
-              <h3>Testing</h3>
-              <Row className='d-flex justify-content-around'> 
-                <Col xs={6}  md={3}   className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <SiCypress className='animatedIconCypress' size={60}/>
-                  <p className='iconTextTech'>Cypress</p>
-                </Col>
-                <Col xs={6}  md={3}   className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <SiSelenium className='animatedIconSelenium' size={60}/>
-                  <p className='iconTextTech'>Selenium</p>
-                </Col>
-                <Col xs={6}  md={3}   className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <img src={PlaywrightIcon} className='animatedIconPlaywright' width={70}/>
-                  <p className='iconTextTech'>Playwright</p>
-                </Col>
-                <Col xs={6}  md={3}   className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <SiPostman className='animatedIconPostman' size={60}/>
-                  <p className='iconTextTech'>Postman</p>
-                </Col>
-                <Col xs={6}  md={3}  className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <SiAppium className='animatedIconAppium' size={60}/>
-                  <p className='iconTextTech'>Appium</p>
-                </Col>
-                <Col xs={6}  md={3}  className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <SiCucumber className='animatedIconCucumber' size={60}/>
-                  <p className='iconTextTech'>Cucumber</p>
-                </Col>
-                <Col xs={6}  md={3}  className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <SiJest className='animatedIconJest' size={60}/>
-                  <p className='iconTextTech'>Jest</p>
-                </Col>
-                <Col xs={6}  md={3}   className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <SiPytest className='animatedIconPytest' size={60}/>
-                  <p className='iconTextTech'>Pytest</p>
-                </Col>
-              </Row>
-            </Col>
-          </Row>
-          <hr/>
-        
-          <Row className='d-flex justify-content-betweem my-4'>
-            <Col xs={12} md={6} className='my-2'>
-              <h3>{esp ? 'Ofimática': 'Office Tools'}</h3>
-              <Row className='d-flex justify-content-around'>
-                  <Col xs={7} className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                    <TbBrandOffice className='animatedIconMicrosoft' size={60}/>
-                    <p className='iconTextTech'>Microsoft Office</p>
-                  </Col>
-                  <Col xs={5} className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                    <SiAdobephotoshop className='animatedIconPhotoshop' size={60}/>
-                    <p className='iconTextTech'>Photoshop</p>
-                  </Col>
-                </Row>
-            </Col>
-
-
-           <Col xs={1} className='vr d-none d-lg-block'></Col>
-
-            <Col xs={12} md={6} lg={5} className='my-2'>
-            <h3>{esp ? 'Herramientas':'Tools'}</h3>
-              <Row className='d-flex justify-content-around'>
-                <Col xs={6} className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <FaGitAlt className='animatedIconGit' size={60}/>
-                  <p className='iconTextTech'>Git</p>
-                </Col>
-                <Col xs={6} className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <FaGithub className='animatedIconGithub' size={60}/>
-                  <p className='iconTextTech'>Github</p>
-                </Col>
-              </Row>
-            </Col>
-          </Row>
-          <Row>
-            <Col xs={12} sm={6} lg={6} className='my-2'>    
-              <h3>{esp ? 'Metodologías':'Methodologies'}</h3>
-              <Row className='d-flex justify-content-around'>
-              
-                <Col xs={12} className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <DiScrum className='animatedIconScrum' size={60}/>
-                  <p className='iconTextTech'>Scrum</p>
-                </Col>  
-              </Row>
-            </Col>
-            <Col xs={1} className='vr d-none d-lg-block'></Col>
-
-            <Col xs={12} sm={6} lg={5} className='my-2'>    
-              <h3>{esp ? 'Diseño UX/UI': 'UX/UI Design'}</h3>
-              <Row className='d-flex justify-content-around'>
-                <Col xs={12} className='d-flex flex-column justify-content-center align-items-center pt-1'>
-                  <IoLogoFigma className='animatedIconFigma' size={60}/>
-                  <p className='iconTextTech'>Figma</p>
-                </Col>
-              </Row>
-            </Col>
-
-          </Row>
-          <hr/>
-          <Row>
-            <Col xs={12} className='my-2'>    
-              <h3>{esp ? 'Estudiando actualmente':'Currently studying'}</h3>
-                <InProgressSkills/>
+          <hr />
+          <h3>{esp ? 'Prácticas QA' : 'QA Practices'}</h3>
+          <Row className='py-2 ps-4'>
+            {qaPractices[lang].map((practice) => (
+              <Col xs={12} md={6} xl={4} key={practice}>
+                <p><RxDot size={15} /> {practice}</p>
               </Col>
-            </Row>
+            ))}
+          </Row>
         </Row>
       </Container>
-      
     </div>
   )
 }
