@@ -386,6 +386,18 @@ hr{
 
 /* CSS experience */
 
+/* Escritorio: si la última tarjeta queda sola en su fila, se corre a la derecha solo mientras
+   la tarjeta de arriba (misma columna) muestra su descripción, para no quedar tapada */
+@media (min-width: 992px) {
+  .expRow .expCol{
+    transition: margin-left 0.3s ease-in-out;
+  }
+
+  .expRow .expCol:has(.card:hover) + .expCol + .expCol:last-child:nth-child(odd){
+    margin-left: 50%;
+  }
+}
+
 #expCard {
  position : relative;
 
