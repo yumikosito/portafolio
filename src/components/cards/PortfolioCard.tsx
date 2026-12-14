@@ -8,11 +8,11 @@ import { useGetContext } from '../../contexts/getContext'
 const PortfolioCard = (project: Project) => {
   const { esp } = useGetContext()
   return (
-    <div>
-      <Container id='portCard'>
-        <div className='postcard'>
-          <Row >
-            <Col xs={12} md={7}>
+    <div className='w-100'>
+      <Container id='portCard' className='h-100'>
+        <div className='postcard h-100'>
+          <Row className='g-0 h-100'>
+            <Col xs={12} md className='px-2'>
               <Row className='d-flex flex-column px-3 pt-3 pb-1'>
                 <h3 className='portTitle px-3'>{project.title}</h3>
                 <div className='d-flex px-3'>
@@ -29,7 +29,7 @@ const PortfolioCard = (project: Project) => {
                     {project.website.status ?
                     <a href={project.website.url} target="_blank"> {esp ? 'Visitar página': 'Website'} </a>
                     :
-                    <a className=''> {esp ? 'Privado': 'Private'}</a>
+                    <a className=''> {project.website.soon ? (esp ? 'Próximamente' : 'Coming soon') : (esp ? 'Privado': 'Private')}</a>
                     }
                     </ListGroup.Item>
                 </ListGroup>
@@ -57,8 +57,8 @@ const PortfolioCard = (project: Project) => {
                 </Row>
             </Col >
 
-            <Col xs={12} md={5}>
-             <Image className='portImg' src={project.imgMb}/>
+            <Col xs={12} md='auto' className='portImgCol'>
+             <Image className='portImg' src={project.imgMb} alt={project.title}/>
             </Col>
           </Row>
         </div>

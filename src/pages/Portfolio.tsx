@@ -10,7 +10,7 @@ const Portfolio = () => {
         <h1 className='mt-5'>{esp ? 'Proyectos': 'Projects'}</h1>
         <Row>
         { ports.map((port,index) =>(
-          <Col xs={12} xl={6} className='my-5' key={index}>
+          <Col xs={12} xl={6} className='my-4 d-flex' key={index}>
             <PortfolioCard {...port}/>
           </Col>
         ))}

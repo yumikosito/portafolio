@@ -52,5 +52,6 @@ export interface Project {
     resume: string
     details: ProjectDetail[]
   }
-  website: { status: true; url: string } | { status: false }
+  /** Sin sitio: soon = todavía no publicado ("Próximamente"); si no, es privado */
+  website: { status: true; url: string } | { status: false; soon?: boolean }
 }

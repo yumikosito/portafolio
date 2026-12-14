@@ -2,6 +2,19 @@ import type { Localized, Project } from '../../types/data'
 
 const projects: Localized<Project> = {esp: [
   {
+  imgMb:'/portfolio/FCdata-mb-es.png',
+  title:'Visor de monturas por Free Company',
+  date:'2025 - 2026',
+  author: 'Independiente',
+  category: {
+    resume: 'Aplicación web que obtiene los datos de una Free Company de Final Fantasy XIV desde la Lodestone y muestra el avance de monturas de sus miembros.',
+    details: [
+      {name:'Funciones', items: ['Búsqueda de Free Company por código o nombre', 'Extracción de datos desde la Lodestone con web scraping', 'Estadísticas de trials, raids y miembros', 'Tablas de monturas por miembro y expansión', 'Planificador de monturas para grupos', 'Catálogo y detalle de monturas', 'Español/inglés y modo claro/oscuro']},
+      {name: 'Frontend', items: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Axios']},
+      {name: 'Backend', items: ['Python', 'Django', 'SQLite', 'Requests', 'Beautiful Soup']}
+    ]},
+  website:{status:false, soon:true},
+},{
   imgMb:'/portfolio/AskOmDch.png',
   title:'Pruebas automatizadas UI a AskOmDch',
   date:'2025',
@@ -64,6 +77,19 @@ const projects: Localized<Project> = {esp: [
 }],
 
 eng: [{
+  imgMb:'/portfolio/FCdata-mb-en.png',
+  title:'Free Company Mount Tracker',
+  date:'2025 - 2026',
+  author: 'Freelance',
+  category: {
+    resume: "Web app that pulls a Final Fantasy XIV Free Company's data from the Lodestone and shows its members' mount progress.",
+    details: [
+      {name:'Functions', items: ['Free Company search by code or name', 'Data extraction from the Lodestone via web scraping', 'Trial, raid and member statistics', 'Mount tables by member and expansion', 'Mount planner for groups', 'Mount catalog and details', 'Spanish/English and light/dark mode']},
+      {name: 'Frontend', items: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Axios']},
+      {name: 'Backend', items: ['Python', 'Django', 'SQLite', 'Requests', 'Beautiful Soup']}
+    ]},
+  website:{status:false, soon:true},
+},{
   imgMb:'/portfolio/AskOmDch.png',
   title:'UI Automated Testing on AskOmDch',
   date:'2025',
