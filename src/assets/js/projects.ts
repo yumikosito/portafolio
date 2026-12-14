@@ -2,6 +2,19 @@ import type { Localized, Project } from '../../types/data'
 
 const projects: Localized<Project> = {esp: [
   {
+  imgMb:'/portfolio/kaname-mb-es.png',
+  title:'Kaname Life',
+  date:'2026',
+  author: 'Independiente',
+  category: {
+    resume: 'Aplicación para organizar la vida diaria, sola o con quienes vives: calendario, tareas, salud, mascotas, compras y más, en espacios compartidos.',
+    details: [
+      {name:'Funciones', items: ['Espacios personales o compartidos con otras personas', 'Calendario con eventos y recordatorios', 'Tareas recurrentes', 'Inventario, productos y lista de compras con lector de código de barras', 'Salud, mascotas, gastos compartidos y diario', 'App web y app Android', 'Español/inglés']},
+      {name: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Capacitor', 'Playwright']},
+      {name: 'Backend', items: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'Celery', 'Redis', 'Docker']}
+    ]},
+  website:{status:false, soon:true},
+},{
   imgMb:'/portfolio/FCdata-mb-es.png',
   title:'Visor de monturas por Free Company',
   date:'2025 - 2026',
@@ -77,6 +90,19 @@ const projects: Localized<Project> = {esp: [
 }],
 
 eng: [{
+  imgMb:'/portfolio/kaname-mb-en.png',
+  title:'Kaname Life',
+  date:'2026',
+  author: 'Freelance',
+  category: {
+    resume: 'App to organize everyday life, alone or with the people you live with: calendar, tasks, health, pets, shopping and more, in shared spaces.',
+    details: [
+      {name:'Functions', items: ['Personal spaces or spaces shared with others', 'Calendar with events and reminders', 'Recurring tasks', 'Inventory, products and shopping list with a barcode scanner', 'Health, pets, shared expenses and a journal', 'Web app and Android app', 'Spanish/English']},
+      {name: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Capacitor', 'Playwright']},
+      {name: 'Backend', items: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'Celery', 'Redis', 'Docker']}
+    ]},
+  website:{status:false, soon:true},
+},{
   imgMb:'/portfolio/FCdata-mb-en.png',
   title:'Free Company Mount Tracker',
   date:'2025 - 2026',
