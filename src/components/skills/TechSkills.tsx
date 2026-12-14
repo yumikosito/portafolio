@@ -15,6 +15,7 @@ import { DiScrum } from 'react-icons/di'
 import { RxDot } from 'react-icons/rx'
 import { useGetContext } from '../../contexts/getContext'
 import PlaywrightIcon from '../../assets/img/playwright.png'
+import BeautifulSoupLogo from '../../assets/img/bs.webp'
 
 interface Tech {
   name: string
@@ -22,6 +23,8 @@ interface Tech {
   color?: string
   icon?: IconType
   img?: string
+  /** Ancho de la imagen en px (por defecto 70) */
+  imgWidth?: number
 }
 
 interface TechCategory {
@@ -53,6 +56,7 @@ const categories: TechCategory[] = [
       { name: 'Node.js', icon: FaNode, color: '#82ca47' },
       { name: 'Express', icon: SiExpress, color: '#afafaf' },
       { name: 'Django', icon: TbBrandDjango, color: '#167958' },
+      { name: 'Beautiful Soup', img: BeautifulSoupLogo, imgWidth: 150 },
       { name: 'Tailwind', icon: RiTailwindCssFill, color: '#3bd5e0' },
       { name: 'Bootstrap', icon: FaBootstrap, color: '#701ddd' },
       { name: 'PostgreSQL', icon: BiLogoPostgresql, color: '#4770c7' },
@@ -111,10 +115,10 @@ const qaPractices = {
   eng: ['Functional testing', 'Manual testing', 'UI and API testing', 'BDD', 'Early defect detection'],
 }
 
-const TechItem = ({ name, icon: Icon, img, color }: Tech) => (
+const TechItem = ({ name, icon: Icon, img, imgWidth = 70, color }: Tech) => (
   <Col xs={6} md={4} lg={3} className='d-flex flex-column justify-content-center align-items-center pt-1'>
     {img
-      ? <img src={img} className='techIcon' width={70} alt='' />
+      ? <img src={img} className='techIcon' width={imgWidth} alt='' />
       : Icon && <Icon className='techIcon' size={60} style={{ '--hover-color': color } as CSSProperties} />}
     <p className='iconTextTech'>{name}</p>
   </Col>
