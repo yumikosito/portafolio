@@ -18,10 +18,10 @@ function App() {
       <Header/>
     
       <Skills/>
-      <Education/>
-      <Certifications/>
       <Experience/>
+      <Certifications/>
       <Portfolio/>
+      <Education/>
 
       <Footer/>
     </>

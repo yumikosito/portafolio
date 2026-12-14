@@ -69,9 +69,9 @@ const NavBar = () => {
             <Nav.Link className='navbarText' href='#header'>Home</Nav.Link>
             <NavDropdown title={esp ? "Sobre mí":"About me"} className='navbarText'>
               <NavDropdown.Item className='navbarText' href='#skills'>{esp ? 'Habilidades': 'Skills'}</NavDropdown.Item>
-              <NavDropdown.Item className='navbarText' href='#education'>{esp ? 'Educación':'Education'}</NavDropdown.Item>
-              <NavDropdown.Item className='navbarText' href='#certifications'>{esp ? 'Certificaciones': 'Certifications'}</NavDropdown.Item>
               <NavDropdown.Item className='navbarText' href='#experience'>{esp ? 'Experiencia':'Experience'}</NavDropdown.Item>
+              <NavDropdown.Item className='navbarText' href='#certifications'>{esp ? 'Certificaciones': 'Certifications'}</NavDropdown.Item>
+              <NavDropdown.Item className='navbarText' href='#education'>{esp ? 'Educación':'Education'}</NavDropdown.Item>
             </NavDropdown>
             <Nav.Link href='#portfolio' className='navbarText'>{esp ? 'Proyectos': 'Projects'}</Nav.Link>
             <Nav.Link href="https://www.linkedin.com/in/millaray-painemil/" target='_blank'><Linkedin size={25}/></Nav.Link>
