@@ -20,15 +20,15 @@ declare module 'react-on-screen' {
 
 declare module 'react-router-hash-link' {
   import type { ForwardRefExoticComponent, RefAttributes } from 'react'
-  import type { NavLinkProps } from 'react-router-dom'
+  import type { LinkProps, NavLinkProps } from 'react-router-dom'
 
-  interface HashLinkProps extends NavLinkProps {
+  interface HashLinkExtraProps {
     smooth?: boolean
     scroll?: (element: HTMLElement) => void
     timeout?: number
     elementId?: string
   }
 
-  export const HashLink: ForwardRefExoticComponent<HashLinkProps & RefAttributes<HTMLAnchorElement>>
-  export const NavHashLink: ForwardRefExoticComponent<HashLinkProps & RefAttributes<HTMLAnchorElement>>
+  export const HashLink: ForwardRefExoticComponent<LinkProps & HashLinkExtraProps & RefAttributes<HTMLAnchorElement>>
+  export const NavHashLink: ForwardRefExoticComponent<NavLinkProps & HashLinkExtraProps & RefAttributes<HTMLAnchorElement>>
 }

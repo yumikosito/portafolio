@@ -4,7 +4,7 @@ import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import { useState, useEffect, useRef } from 'react';
 import { Linkedin, Github} from 'react-bootstrap-icons';
-import { NavHashLink } from 'react-router-hash-link';
+import { HashLink } from 'react-router-hash-link';
 import { Form } from 'react-bootstrap';
 import { useGetContext } from '../../contexts/getContext'
 
@@ -67,14 +67,14 @@ const NavBar = () => {
         <Navbar.Toggle aria-controls="responsive-navbar-nav"  />
         <Navbar.Collapse id="responsive-navbar-nav" className="justify-content-end" >
           <Nav>
-            <Nav.Link as={NavHashLink} className='navbarText' to='#header'>Home</Nav.Link>
+            <Nav.Link as={HashLink} className='navbarText' to='#header'>Home</Nav.Link>
             <NavDropdown title={esp ? "Sobre mí":"About me"} className='navbarText'>
-              <NavDropdown.Item as={NavHashLink} className='navbarText' to='#skills'>{esp ? 'Habilidades': 'Skills'}</NavDropdown.Item>
-              <NavDropdown.Item as={NavHashLink} className='navbarText' to='#education'>{esp ? 'Educación':'Education'}</NavDropdown.Item>
-              <NavDropdown.Item as={NavHashLink} className='navbarText' to='#certifications'>{esp ? 'Certificaciones': 'Certifications'}</NavDropdown.Item>
-              <NavDropdown.Item as={NavHashLink} className='navbarText' to='#experience'>{esp ? 'Experiencia':'Experience'}</NavDropdown.Item>
+              <NavDropdown.Item as={HashLink} className='navbarText' to='#skills'>{esp ? 'Habilidades': 'Skills'}</NavDropdown.Item>
+              <NavDropdown.Item as={HashLink} className='navbarText' to='#education'>{esp ? 'Educación':'Education'}</NavDropdown.Item>
+              <NavDropdown.Item as={HashLink} className='navbarText' to='#certifications'>{esp ? 'Certificaciones': 'Certifications'}</NavDropdown.Item>
+              <NavDropdown.Item as={HashLink} className='navbarText' to='#experience'>{esp ? 'Experiencia':'Experience'}</NavDropdown.Item>
             </NavDropdown>
-            <Nav.Link as={NavHashLink} to='#portfolio' className='navbarText'>{esp ? 'Proyectos': 'Projects'}</Nav.Link>
+            <Nav.Link as={HashLink} to='#portfolio' className='navbarText'>{esp ? 'Proyectos': 'Projects'}</Nav.Link>
             <Nav.Link href="https://www.linkedin.com/in/millaray-painemil/" target='_blank'><Linkedin size={25}/></Nav.Link>
             <Nav.Link href="https://github.com/yumikosito" target='_blank'><Github size={25}/></Nav.Link>
           </Nav>
