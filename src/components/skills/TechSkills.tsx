@@ -12,7 +12,8 @@ import { TbBrandOffice, TbBrandDjango, TbTestPipe, TbSql, TbRepeat, TbApi, TbTer
 import { RiTailwindCssFill } from 'react-icons/ri'
 import { AiOutlineApi } from 'react-icons/ai'
 import { DiScrum } from 'react-icons/di'
-import { useGetContext } from '../../contexts/getContext'
+import { usePortfolio } from '../../contexts/portfolioContext'
+import type { Lang } from '../../types/data'
 import PlaywrightIcon from '../../assets/img/playwright.png'
 import BeautifulSoupLogo from '../../assets/img/bs.webp'
 
@@ -26,11 +27,7 @@ interface Tech {
   imgWidth?: number
 }
 
-interface TechCategory {
-  esp: string
-  eng: string
-  items: Tech[]
-}
+type TechCategory = Record<Lang, string> & { items: Tech[] }
 
 const categories: TechCategory[] = [
   {
@@ -133,40 +130,37 @@ const TechItem = ({ name, icon: Icon, img, imgWidth = 70, color, half = false }:
 )
 
 const TechSkills = () => {
-  const { esp } = useGetContext()
-  const lang = esp ? 'esp' : 'eng'
+  const { esp, lang } = usePortfolio()
 
   return (
-    <div>
-      <Container className='my-2 py-3' id='techSkills'>
-        <h2>- {esp ? 'Stack Tecnológico' : 'Tech stack'}</h2>
-        <Row className='my-2 py-2 ps-4 d-flex'>
-          {categories.map((category, index) => (
-            <div key={category.eng}>
-              {index > 0 && <hr />}
+    <Container className='my-2 py-3' id='techSkills'>
+      <h2>- {esp ? 'Stack Tecnológico' : 'Tech stack'}</h2>
+      <Row className='my-2 py-2 ps-4'>
+        {categories.map((category, index) => (
+          <div key={category.eng}>
+            {index > 0 && <hr />}
+            <h3>{category[lang]}</h3>
+            <Row className='justify-content-center py-2'>
+              {category.items.map((tech) => <TechItem key={tech.name} {...tech} />)}
+            </Row>
+          </div>
+        ))}
+
+        <hr />
+        <Row className='px-0'>
+          {[artificialIntelligence, currentlyStudying].map((category, index) => (
+            <Col xs={12} md={6} key={category.eng} className={index > 0 ? 'sideDivider' : undefined}>
+              {/* En celular van una bajo la otra: separador horizontal; desde tablet, uno vertical (CSS) */}
+              {index > 0 && <hr className='d-md-none' />}
               <h3>{category[lang]}</h3>
               <Row className='justify-content-center py-2'>
-                {category.items.map((tech) => <TechItem key={tech.name} {...tech} />)}
+                {category.items.map((tech) => <TechItem key={tech.name} {...tech} half />)}
               </Row>
-            </div>
+            </Col>
           ))}
-
-          <hr />
-          <Row className='px-0'>
-            {[artificialIntelligence, currentlyStudying].map((category, index) => (
-              <Col xs={12} md={6} key={category.eng} className={index > 0 ? 'sideDivider' : undefined}>
-                {/* En celular van una bajo la otra: separador horizontal; desde tablet, uno vertical (CSS) */}
-                {index > 0 && <hr className='d-md-none' />}
-                <h3>{category[lang]}</h3>
-                <Row className='justify-content-center py-2'>
-                  {category.items.map((tech) => <TechItem key={tech.name} {...tech} half />)}
-                </Row>
-              </Col>
-            ))}
-          </Row>
         </Row>
-      </Container>
-    </div>
+      </Row>
+    </Container>
   )
 }
 

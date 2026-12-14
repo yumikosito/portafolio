@@ -1,23 +1,21 @@
-
 import { Container } from 'react-bootstrap'
-import TechSkills from '../components/skills/TechSkills';
-import LangSkills from '../components/skills/LangSkills';
-import SoftSkills from '../components/skills/SoftSkills';
-import { useGetContext } from '../contexts/getContext'
+import TechSkills from '../components/skills/TechSkills'
+import SoftSkills from '../components/skills/SoftSkills'
+import LangSkills from '../components/skills/LangSkills'
+import { usePortfolio } from '../contexts/portfolioContext'
 
 const Skills = () => {
-  const{ esp } = useGetContext()
+  const { esp } = usePortfolio()
+
   return (
-    <div id='skills' >
-      <Container className='my-2 py-3'>
-        <h1 className='mt-5'>{esp ? 'Habilidades': 'Skills'}</h1>
-        <TechSkills/>
-        <hr className='skillHr'/>
-        <SoftSkills/>
-        <hr className='skillHr'/>
-        <LangSkills/>
-      </Container>
-    </div>
+    <Container id='skills' className='my-2 py-3'>
+      <h1 className='mt-5'>{esp ? 'Habilidades' : 'Skills'}</h1>
+      <TechSkills />
+      <hr className='skillHr' />
+      <SoftSkills />
+      <hr className='skillHr' />
+      <LangSkills />
+    </Container>
   )
 }
 

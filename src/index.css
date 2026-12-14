@@ -104,7 +104,6 @@ h3{
   background-color:  rgba(78, 78, 78, 0.1);
 }
 .navbar-toggler{
-  background-color:none;
   border:none;
 
   &:focus{
@@ -121,7 +120,6 @@ h3{
   font-family: 'Lato-Regular';
   font-weight: 500;
   color: var(--whiteColor);
-  font-weight: 500;
 
     &:hover {
       background-color: var(--greenColor);
@@ -134,7 +132,6 @@ h3{
     text-decoration: none;
     font-family: 'Lato-Regular';
     font-weight: 500;
-    text-decoration: none;
   }
   .nav-link:hover{
     animation: pulse;
@@ -172,7 +169,6 @@ h3{
 
 .navbar.scrolled {
   padding: 0.3rem 0;
-  background-color: transparent;
   transition: 0.32s ease-in-out;
   background-color: var(--orangeColor) !important;
 }
@@ -190,43 +186,19 @@ h3{
 
 .devText{
   font-family: 'Jersey-Regular', 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-  font-size: 2.8rem;
+  font-size: 1.8rem;
   color: var(--orangeColor);
-  min-height: 1rem;
-  height: auto;
+  min-height: 2.2rem;
+  height: 2.2rem;
   display: flex;
   align-items: center;
 }
 
-@media (max-width: 767px) {
-  .devText {
-    font-size: 2.4rem;
-    min-height: 5rem;
-    height: 5rem;
-  }
-}
-
-@media (max-width: 720px) {
-  .devText {
-    font-size: 2.4rem;
-    min-height: 2.8rem;
-    height: 2.8rem;
-  }
-}
-
-@media (max-width: 390px) {
+@media (max-width: 389.98px) {
   .devText {
     font-size: 1.6rem;
     min-height: 2rem;
     height: 2rem;
-  }
-}
-
-@media (min-width: 390px) {
-  .devText {
-    font-size: 1.8rem;
-    min-height: 2.2rem;
-    height: 2.2rem;
   }
 }
 
@@ -258,7 +230,6 @@ h3{
   font-family: 'Lato-Light-Italic';
 }
 .headerSubtext{
-  font-weight: 550;
   color: var(--blackColor);
   font-family: 'Lato-Light-Italic';
   font-weight: 700;
@@ -325,15 +296,6 @@ hr{
     }
   }
 }
-
-.vr{
-  display:inline;
-  height:80%;
-  width:1px;
-  border:var(--greenColor) 1px solid;
-  padding: 0;
- 
-}
 }
 /* CSS Languages */
 
@@ -398,7 +360,7 @@ hr{
   }
 }
 
-#expCard {
+#experience .expCard {
  position : relative;
 
   /* La descripción desplegada puede ser más alta que la tarjeta: que quede sobre las tarjetas vecinas */
@@ -477,6 +439,7 @@ hr{
 
   .mdRow{
     position : relative;
+    overflow: hidden;
     box-shadow:0 0.2rem 1rem rgba(160, 146, 142, 0.5) ;
     border: none;
     border-radius: 5%;
@@ -506,19 +469,13 @@ hr{
 
 /* CSS portfolio */
 
-#portCard{
+#portfolio .portCard {
 
-.postcard{
-  background-color: var(--pastelPink);
-  box-shadow:0 0.3rem 2rem rgba(160, 146, 142, 0.5) ;
-  border: none;
-  border-radius: 5%;
-  /* height: fit-content;
-  width: fit-content; */
-  }
-
-
-  .postcard {
+  .postcard{
+    background-color: var(--pastelPink);
+    box-shadow:0 0.3rem 2rem rgba(160, 146, 142, 0.5) ;
+    border: none;
+    border-radius: 5%;
     overflow: hidden;
   }
 
@@ -627,30 +584,20 @@ hr{
   }
 
 
+  /* "Próximamente"/"Privado" no es un enlace, pero se ve igual que uno */
+  .portNoLink{
+    color: #68027c;
+  }
+
   .portListLink.list-group-item:hover{
-    width: 13rem;
     background-color: var(--pastelGreen);
     color: var(--blackColor);
   }
 
-  .portListLink.list-group-item:hover a{
+  .portListLink.list-group-item:hover a,
+  .portListLink.list-group-item:hover .portNoLink{
     color: var(--blackColor);
     font-weight: 700;
-  }
-  .portListLink.list-group-item:hover p{
-    color: var(--blackColor);
-    font-weight: 700;
-  }
-
-  .portListLink.list-group-item p {
-    color:var(--purpleColor)
-  }
-
-
-
-  .activeLinkText{
-    font-weight: 700;
-
   }
   .portListDetail{
     text-align: left;
@@ -692,7 +639,7 @@ hr{
 }
 /* CSS Education */
 
-#eduCard {
+#education .eduCard {
   box-shadow:0 0.2rem 1rem rgba(160, 146, 142, 0.5) ;
   border: none;
   border-radius: 5%;
@@ -744,12 +691,11 @@ hr{
 
 /* CSS Certifications */
 
-#certCard{
+#certifications .certCard {
 
   .certImg {
     width: 100%;
     max-width: 10rem;
-    max-height: auto;
     height:fit-content;
   }
 
@@ -794,10 +740,6 @@ hr{
     border-radius: 35% 13%;
   }
 
-  .certButton{
-    color: var(--whiteColor);
-  }
- 
 }
  .accordion-button{
   color: var(--blackColor);
@@ -814,70 +756,26 @@ hr{
 
   }
 
-  .accordion-item.accordion-active .active{
-    color: #06e248;
-  }
-
 
 
 .typing-text {
-  white-space: nowrap;
   display: flex;
   align-items: center;
-  min-height: 2.8rem;
-  line-height: 1;
-  overflow: hidden;
+  white-space: nowrap;
   word-break: break-word;
+  overflow: hidden;
+  max-width: 100%;
+  min-height: 2.2rem;
+  height: 2.2rem;
+  line-height: 1;
+  font-size: 1.8rem;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 389.98px) {
   .typing-text {
-    white-space: normal;
-    word-break: break-word;
-    min-height: 5rem;
-    height: 5rem;
-    line-height: 1.2;
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 720px) {
-  .typing-text {
-    white-space: nowrap;
-    word-break: break-word;
-    min-height: 2.8rem;
-    height: 2.8rem;
-    line-height: 1;
-    max-width: 100%;
-    overflow: hidden;
-  }
-}
-
-@media (max-width: 390px) {
-  .typing-text {
-    white-space: nowrap;
-    word-break: break-word;
     min-height: 2rem;
     height: 2rem;
-    line-height: 1;
-    max-width: 100%;
     font-size: 1.6rem;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-  }
-}
-
-@media (min-width: 390px) {
-  .typing-text {
-    white-space: nowrap;
-    word-break: break-word;
-    min-height: 2.2rem;
-    height: 2.2rem;
-    line-height: 1;
-    max-width: 100%;
-    font-size: 1.8rem;
-    overflow: hidden;
   }
 }
 

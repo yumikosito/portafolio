@@ -1,80 +1,56 @@
-import { useState, useEffect } from 'react';
-import { Container, Row, Col } from 'react-bootstrap';
+import { useEffect, useState } from 'react'
 
-interface TypingOverlayProps {
-  esp?: boolean
+const roles = {
+  esp: ['Desarrolladora _FullStack', 'QA _Tester', 'QA _Automation', 'Desarrolladora _Frontend', 'Desarrolladora _Backend'],
+  eng: ['FullStack _Developer', 'QA _Tester', 'QA _Automation', 'Frontend _Developer', 'Backend _Developer'],
 }
 
-const TypingOverlay = ({ esp = false }: TypingOverlayProps) => {
-  const toRotate_esp = [
-    "Desarrolladora _FullStack",
-    "QA _Tester",
-    "QA _Automation",
-    "Desarrolladora _Frontend",
-    "Desarrolladora _Backend"
-  ];
+const TYPING_DELAY = 200
+/** Pausa con el texto completo antes de empezar a borrar */
+const PAUSE = 2000
 
-  const toRotate = [
-    "FullStack _Developer",
-    "QA _Tester",
-    "QA _Automation",
-    "Frontend _Developer",
-    "Backend _Developer"
-  ];
-
-  const [text, setText] = useState('');
-  const [delta, setDelta] = useState(200 - Math.random() * 100);
-  const [loopNum, setLoopNum] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  const period = 2000;
+/** Escribe y borra los cargos uno tras otro, como una máquina de escribir */
+const TypingOverlay = ({ esp }: { esp: boolean }) => {
+  const words = esp ? roles.esp : roles.eng
+  const [text, setText] = useState('')
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [loopNum, setLoopNum] = useState(0)
+  const [delay, setDelay] = useState(TYPING_DELAY - Math.random() * 100)
 
   useEffect(() => {
-    const ticker = setInterval(() => {
-      tick();
-    }, delta);
+    const timer = setTimeout(() => {
+      const fullText = words[loopNum % words.length]
 
-    return () => clearInterval(ticker);
-    // El intervalo se reinicia en cada cambio de texto a propósito; tick lee el estado del render actual.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text]);
+      if (!isDeleting) {
+        const next = fullText.slice(0, text.length + 1)
+        setText(next)
+        if (next === fullText) {
+          setIsDeleting(true)
+          setDelay(PAUSE)
+        }
+        return
+      }
 
-  const tick = () => {
-    const i = loopNum % (esp ? toRotate_esp.length : toRotate.length);
-    const fullText = esp ? toRotate_esp[i] : toRotate[i];
+      const next = text.slice(0, -1)
+      setText(next)
+      // Borra cada vez más rápido
+      setDelay((prev) => prev / 2)
+      if (next === '') {
+        setIsDeleting(false)
+        setLoopNum((n) => n + 1)
+        setDelay(TYPING_DELAY)
+      }
+    }, delay)
 
-    const updatedText = isDeleting
-      ? fullText.substring(0, text.length - 1)
-      : fullText.substring(0, text.length + 1);
-
-    setText(updatedText === '' ? '_' : updatedText);
-
-    if (isDeleting) {
-      setDelta(prevDelta => prevDelta / 2);
-    }
-
-    if (!isDeleting && updatedText === fullText) {
-      setIsDeleting(true);
-      setDelta(period);
-    } else if (isDeleting && updatedText === '') {
-      setIsDeleting(false);
-      setLoopNum(loopNum + 1);
-      setDelta(200);
-    }
-  };
+    return () => clearTimeout(timer)
+  }, [text, isDeleting, loopNum, delay, words])
 
   return (
-    <Container fluid className="p-0 m-0">
-      <Row className="m-0">
-        <Col xs="auto" className="p-0">
-          <span className="typing-text">
-            {text}
-            <span className="cursor">|</span>
-          </span>
-        </Col>
-      </Row>
-    </Container>
-  );
-};
+    <span className='typing-text'>
+      {text || '_'}
+      <span className='cursor'>|</span>
+    </span>
+  )
+}
 
-export default TypingOverlay;
+export default TypingOverlay

@@ -1,23 +1,21 @@
 import { Col, Container, Row } from 'react-bootstrap'
 import EducationCard from '../components/cards/EducationCard'
-import { useGetContext } from '../contexts/getContext'
+import { usePortfolio } from '../contexts/portfolioContext'
 
 const Education = () => {
-  const { edus, esp } = useGetContext()
-  
+  const { education, esp } = usePortfolio()
+
   return (
-    <div id='education'>
-      <Container className='mt-2 py-2 mb' >
-        <h1 className='mt-5'>{esp ? 'Educación': 'Education'}</h1>
-        <Row>
-        {edus.map((edu,index) =>(
-          <Col xs={12} md={6} key={index}>
-            <EducationCard {...edu} />
+    <Container id='education' className='mt-2 py-2'>
+      <h1 className='mt-5'>{esp ? 'Educación' : 'Education'}</h1>
+      <Row>
+        {education.map((item) => (
+          <Col xs={12} md={6} key={item.degree}>
+            <EducationCard {...item} />
           </Col>
-        ))}    
-        </Row>
-      </Container>
-    </div>
+        ))}
+      </Row>
+    </Container>
   )
 }
 

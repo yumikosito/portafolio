@@ -1,21 +1,22 @@
-export interface Localized<T> {
-  esp: T[]
-  eng: T[]
-}
+export type Lang = 'esp' | 'eng'
+
+/** Una lista de elementos por idioma */
+export type Localized<T> = Record<Lang, T[]>
 
 export interface Certification {
   img: string
-  /** 0 = curso/certificado, 1 = diplomado */
-  type: 0 | 1
+  kind: 'course' | 'diploma'
   title: string
-  primary_company: string
-  companys: { active: true; names: string[] } | { active: false }
+  /** Institución que emite el certificado */
+  issuer: string
+  /** Empresas asociadas, si las hay */
+  partners?: string[]
   date: string
   color: string
   url: string
 }
 
-export interface EducationCertItem {
+export interface Link {
   name: string
   url: string
 }
@@ -26,14 +27,14 @@ export interface Education {
   place: string
   date: string
   color: string
-  certs: { active: true; title: string; items: EducationCertItem[] } | { active: false }
+  certificates?: { title: string; items: Link[] }
 }
 
 export interface Experience {
   img: string
   role: string
   place: string
-  time: string
+  date: string
   color: string
   tasks: string[]
 }
@@ -44,14 +45,13 @@ export interface ProjectDetail {
 }
 
 export interface Project {
-  imgMb: string
+  image: string
   title: string
   date: string
   author: string
-  category: {
-    resume: string
-    details: ProjectDetail[]
-  }
-  /** Sin sitio: soon = todavía no publicado ("Próximamente"); si no, es privado */
-  website: { status: true; url: string } | { status: false; soon?: boolean }
+  summary: string
+  details: ProjectDetail[]
+  /** Sitio o repositorio público. Sin url: "Próximamente" si soon, si no "Privado" */
+  url?: string
+  soon?: boolean
 }

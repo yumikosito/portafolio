@@ -1,31 +1,23 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
 import NavBar from './components/home/NavBar'
-import Header from './components/home/Header';
-import Skills from './pages/Skills';
-import Footer from './components/home/Footer';
-import Education from './pages/Education';
-import Certifications from './pages/Certifications';
-import Experience from './pages/Experience';
-import Portfolio from './pages/Portfolio';
+import Header from './components/home/Header'
+import Footer from './components/home/Footer'
+import Skills from './pages/Skills'
+import Experience from './pages/Experience'
+import Certifications from './pages/Certifications'
+import Portfolio from './pages/Portfolio'
+import Education from './pages/Education'
 
-
-function App() {
-
-
-  return (
-    <>
-      <NavBar/>
-      <Header/>
-    
-      <Skills/>
-      <Experience/>
-      <Certifications/>
-      <Portfolio/>
-      <Education/>
-
-      <Footer/>
-    </>
-  )
-}
+const App = () => (
+  <>
+    <NavBar />
+    <Header />
+    <Skills />
+    <Experience />
+    <Certifications />
+    <Portfolio />
+    <Education />
+    <Footer />
+  </>
+)
 
 export default App

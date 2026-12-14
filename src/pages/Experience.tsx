@@ -1,24 +1,21 @@
 import { Col, Container, Row } from 'react-bootstrap'
 import ExperienceCard from '../components/cards/ExperienceCard'
-import { useGetContext } from '../contexts/getContext'
+import { usePortfolio } from '../contexts/portfolioContext'
 
 const Experience = () => {
-  const { exps, esp } = useGetContext()
-  
+  const { experience, esp } = usePortfolio()
+
   return (
-    <div id='experience'>
-      <Container className='my-1 py-2'>
-        <h1 className='mt-5'>{esp ? 'Experiencia':'Experience'}</h1>
-        <Row className='my-1 py-1 d-flex expRow'>
-          {exps.map((item, index) =>(
-            <Col xs={12} md={{ span: 8, offset: 2 }} lg={{ span: 6, offset: 0 }} className='expCol' key={index}>
-              <ExperienceCard  {...item}/>
-            </Col>
-          ))
-          }
-        </Row>
-      </Container>
-    </div>
+    <Container id='experience' className='my-1 py-2'>
+      <h1 className='mt-5'>{esp ? 'Experiencia' : 'Experience'}</h1>
+      <Row className='my-1 py-1 expRow'>
+        {experience.map((item) => (
+          <Col xs={12} md={{ span: 8, offset: 2 }} lg={{ span: 6, offset: 0 }} className='expCol' key={item.place}>
+            <ExperienceCard {...item} />
+          </Col>
+        ))}
+      </Row>
+    </Container>
   )
 }
 

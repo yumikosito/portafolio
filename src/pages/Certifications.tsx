@@ -1,49 +1,36 @@
-import CertificationCard from '../components/cards/CertificationCard'
 import { Accordion, Col, Container, Row } from 'react-bootstrap'
-import { useGetContext } from '../contexts/getContext'
+import CertificationCard from '../components/cards/CertificationCard'
+import { usePortfolio } from '../contexts/portfolioContext'
+import type { Certification } from '../types/data'
+
+const groups: { kind: Certification['kind']; esp: string; eng: string }[] = [
+  { kind: 'diploma', esp: 'Diplomados', eng: 'Diplomas' },
+  { kind: 'course', esp: 'Cursos/Certificados', eng: 'Courses/Certifications' },
+]
 
 const Certifications = () => {
-  const { certs, esp } = useGetContext()
+  const { certifications, esp, lang } = usePortfolio()
+
   return (
-    <div>
-      <Container className='mt-2 py-2' id='certifications'>
-        <h1 className='mb-4 mt-5'>{esp ? 'Certificaciones': 'Certifications'}</h1>
-          <Accordion>
-            <Accordion.Item eventKey="0">
-              <Accordion.Header>{esp ? 'Diplomados':'Diplomas'}</Accordion.Header>
-              <Accordion.Body>
-                <Row>
-                  {certs.map((cert,index) => (
-                    (cert.type===1) ? 
-                      <Col xs={12} lg={6} key={index}>
-                      <CertificationCard {...cert}/>
-                      </Col>
-                    :null
-                    )
-                  )}
-                </Row>
-                
-              </Accordion.Body>
-            </Accordion.Item>
-            <Accordion.Item eventKey="1">
-              <Accordion.Header>{esp ? 'Cursos/Certificados':'Courses/Certifications'}</Accordion.Header>
-              <Accordion.Body>
-                 <Row>
-                {certs.map((cert,index) => (
-                  (cert.type===0) ? 
-                    <Col xs={12} lg={6} key={index}>
-                      <CertificationCard {...cert}/>
-                    </Col>
-                  :null
-                  )
-                )}
-                </Row>
-              </Accordion.Body>
-            </Accordion.Item>
-          </Accordion>
-   
-      </Container>
-    </div>
+    <Container id='certifications' className='mt-2 py-2'>
+      <h1 className='mb-4 mt-5'>{esp ? 'Certificaciones' : 'Certifications'}</h1>
+      <Accordion>
+        {groups.map((group) => (
+          <Accordion.Item eventKey={group.kind} key={group.kind}>
+            <Accordion.Header>{group[lang]}</Accordion.Header>
+            <Accordion.Body>
+              <Row>
+                {certifications.filter((cert) => cert.kind === group.kind).map((cert) => (
+                  <Col xs={12} lg={6} key={cert.title}>
+                    <CertificationCard {...cert} />
+                  </Col>
+                ))}
+              </Row>
+            </Accordion.Body>
+          </Accordion.Item>
+        ))}
+      </Accordion>
+    </Container>
   )
 }
 
