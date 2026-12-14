@@ -1,9 +1,9 @@
-import { useContext } from 'react'
+import type { Experience } from '../../types/data'
 import { Button, Card, Col, Container, Image, OverlayTrigger, Popover, Row} from 'react-bootstrap'
-import { GetContext } from '../../contexts/getContext'
+import { useGetContext } from '../../contexts/getContext'
 
-const ExperienceCard = (experience) => {
-  const { esp } = useContext(GetContext)
+const ExperienceCard = (experience: Experience) => {
+  const { esp } = useGetContext()
   return (
     <div >
       <Container className='my-3 py-2' id="expCard">

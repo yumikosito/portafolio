@@ -1,4 +1,6 @@
-const experience ={esp: [
+import type { Localized, Experience } from '../../types/data'
+
+const experience: Localized<Experience> = {esp: [
   {
   img:'/experience/globant.png',
   role:'Pasante Test Automation Engineer',
@@ -32,6 +34,6 @@ const experience ={esp: [
 }
 ]}
 
-export const ExperienceJs = async () => {
+export const ExperienceJs = async (): Promise<Localized<Experience>> => {
     return experience
 }

@@ -1,13 +1,10 @@
-import React, { useContext } from 'react'
 import { Col, Container, Image, Row } from 'react-bootstrap'
-import { GetContext } from '../../contexts/getContext'
 import { RiTailwindCssFill } from "react-icons/ri";
 import { FaPython } from "react-icons/fa";
 
 import bs4 from '../../assets/img/bs.webp'
 
 const InProgressSkills = () => {
-  const { esp } = useContext(GetContext)
   return (
    <div>
       <Container className='my-2 py-3 mx-0' id="ProgressCard">

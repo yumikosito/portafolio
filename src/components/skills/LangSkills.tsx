@@ -1,9 +1,8 @@
-import { useContext } from 'react'
 import { Col, Container, ProgressBar, Row } from 'react-bootstrap'
-import { GetContext } from '../../contexts/getContext'
+import { useGetContext } from '../../contexts/getContext'
 
 const LangSkills = () => {
-  const { esp } = useContext(GetContext)
+  const { esp } = useGetContext()
   return (
     <div>
       <Container className='my-2 py-3 mx-0' id="langCard">

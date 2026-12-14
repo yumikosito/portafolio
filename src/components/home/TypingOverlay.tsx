@@ -1,7 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 
-const TypingOverlay = ({ esp = false }) => {
+interface TypingOverlayProps {
+  esp?: boolean
+}
+
+const TypingOverlay = ({ esp = false }: TypingOverlayProps) => {
   const toRotate_esp = [
     "Desarrolladora _FullStack",
     "QA _Tester",
@@ -19,15 +23,11 @@ const TypingOverlay = ({ esp = false }) => {
   ];
 
   const [text, setText] = useState('');
-  const [displayText, setDisplayText] = useState(' '.repeat(50));
   const [delta, setDelta] = useState(200 - Math.random() * 100);
-  const [index, setIndex] = useState(1);
   const [loopNum, setLoopNum] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
   const period = 2000;
-  const baseLength = 50;
-  const overlayStart = 10;
 
   useEffect(() => {
     const ticker = setInterval(() => {
@@ -35,6 +35,8 @@ const TypingOverlay = ({ esp = false }) => {
     }, delta);
 
     return () => clearInterval(ticker);
+    // El intervalo se reinicia en cada cambio de texto a propósito; tick lee el estado del render actual.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text]);
 
   const tick = () => {
@@ -47,30 +49,17 @@ const TypingOverlay = ({ esp = false }) => {
 
     setText(updatedText === '' ? '_' : updatedText);
 
-    let base = ' '.repeat(baseLength).split('');
-
-    for (let j = 0; j < updatedText.length && j + overlayStart < baseLength; j++) {
-      base[j + overlayStart] = updatedText[j];
-    }
-
-    const finalText = base.join('');
-    setDisplayText(finalText);
-
     if (isDeleting) {
       setDelta(prevDelta => prevDelta / 2);
     }
 
     if (!isDeleting && updatedText === fullText) {
       setIsDeleting(true);
-      setIndex(prevIndex => prevIndex - 2);
       setDelta(period);
     } else if (isDeleting && updatedText === '') {
       setIsDeleting(false);
       setLoopNum(loopNum + 1);
-      setIndex(1);
       setDelta(200);
-    } else {
-      setIndex(prevIndex => prevIndex + 1);
     }
   };
 

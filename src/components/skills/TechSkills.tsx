@@ -6,14 +6,13 @@ import { IoLogoFigma, IoLogoJavascript } from "react-icons/io5";
 import { IoLogoWordpress } from "react-icons/io";
 import { TbBrandOffice } from "react-icons/tb";
 import { DiScrum } from "react-icons/di";
-import { useContext } from 'react';
-import { GetContext } from '../../contexts/getContext';
+import { useGetContext } from '../../contexts/getContext'
 import InProgressSkills from './InProgressSkills';
 import PlaywrightIcon from '../../assets/img/playwright.png'
 import { TbBrandDjango } from "react-icons/tb";
 
 const TechSkills = () => {
-  const { esp } = useContext(GetContext)
+  const { esp } = useGetContext()
   return (
     <div>
       <Container className='my-2 py-3' id='techSkills'>

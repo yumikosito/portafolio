@@ -1,10 +1,9 @@
-import { useContext } from 'react'
 import PortfolioCard from '../components/cards/PortfolioCard'
 import { Col, Container, Row } from 'react-bootstrap'
-import { GetContext } from '../contexts/getContext'
+import { useGetContext } from '../contexts/getContext'
 
 const Portfolio = () => {
-  const { ports, esp } = useContext(GetContext)
+  const { ports, esp } = useGetContext()
   return (
     <div>
       <Container className='mt-2 py-2' id='portfolio'>

@@ -1,14 +1,14 @@
-import { useContext, useEffect, useState } from 'react';
+
 import { Container, Row, Col, Image } from 'react-bootstrap'
 import headerImg from '../../assets/img/header-img.png'
 import 'animate.css';
 import TrackVisibility from 'react-on-screen';
-import { GetContext } from '../../contexts/getContext';
+import { useGetContext } from '../../contexts/getContext'
 import { IoLocationSharp } from "react-icons/io5";
 import TypingOverlay from './TypingOverlay';
 
 const Header = () => {
-  const { esp } = useContext(GetContext)
+  const { esp } = useGetContext()
 
   return (
     <section className='banner' id='header'>

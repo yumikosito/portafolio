@@ -1,10 +1,10 @@
-import { useContext } from 'react';
+import type { Certification } from '../../types/data'
 import { Button, Col, Container, Image, Row } from 'react-bootstrap'
 import { FcDiploma1 } from "react-icons/fc";
-import { GetContext } from '../../contexts/getContext';
+import { useGetContext } from '../../contexts/getContext'
 
-const CertificationCard = (certification) => {
-  const { esp } = useContext(GetContext)
+const CertificationCard = (certification: Certification) => {
+  const { esp } = useGetContext()
 
   return (
     <div>

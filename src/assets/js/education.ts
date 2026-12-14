@@ -1,4 +1,6 @@
-const education ={esp: [
+import type { Localized, Education } from '../../types/data'
+
+const education: Localized<Education> = {esp: [
   {
   img:'/education/ADL.png',
   degree:'Desarrollador Full Stack JavaScript',
@@ -123,6 +125,6 @@ eng: [{
 }
 ]
 }
-export const EducationJs = async () => {
+export const EducationJs = async (): Promise<Localized<Education>> => {
     return education
 }

@@ -1,4 +1,6 @@
-const certifications ={esp:[{
+import type { Localized, Certification } from '../../types/data'
+
+const certifications: Localized<Certification> = {esp:[{
   img:'/certifications/ISC2.png',
   type:0,
   title:'Certified in Cybersecurity (CC)',
@@ -348,6 +350,6 @@ eng:[{
 
 }]
 }
-export const CertificationsJs = async () => {
+export const CertificationsJs = async (): Promise<Localized<Certification>> => {
     return certifications
 }

@@ -1,4 +1,6 @@
-const projects = {esp: [
+import type { Localized, Project } from '../../types/data'
+
+const projects: Localized<Project> = {esp: [
   {
   imgMb:'/portfolio/AskOmDch.png',
   title:'Pruebas automatizadas UI a AskOmDch',
@@ -129,6 +131,6 @@ eng: [{
   website:{status:false}
 }]
 }
-export const ProjectsJs = async () => {
+export const ProjectsJs = async (): Promise<Localized<Project>> => {
     return projects
 }

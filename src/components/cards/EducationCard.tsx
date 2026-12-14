@@ -1,7 +1,8 @@
+import type { Education } from '../../types/data'
 import { ButtonGroup, Col, Container, Dropdown, DropdownButton, Image, Row } from 'react-bootstrap'
 import { Link } from 'react-router-dom';
 
-const EducationCard = (education) => {
+const EducationCard = (education: Education) => {
   
   return (
     <div>

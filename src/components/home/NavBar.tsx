@@ -2,19 +2,19 @@ import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
-import { useState, useEffect, useContext, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Linkedin, Github} from 'react-bootstrap-icons';
 import { NavHashLink } from 'react-router-hash-link';
 import { Form } from 'react-bootstrap';
-import { GetContext } from '../../contexts/getContext';
+import { useGetContext } from '../../contexts/getContext'
 
 
 const NavBar = () => {
-  const { esp, setEsp } = useContext(GetContext)
+  const { esp, setEsp } = useGetContext()
   const [scrolled,setScrolled]=useState(false);
   const [expanded, setExpanded] = useState(false);
 
-  const navRef = useRef(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,11 +25,11 @@ const NavBar = () => {
   }, []);
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
+    const handleClickOutside = (event: MouseEvent) => {
       if (
         expanded && 
         navRef.current &&
-        !navRef.current.contains(event.target)
+        !navRef.current.contains(event.target as Node)
       ) {
         setExpanded(false); 
       }

@@ -1,10 +1,9 @@
-import { useContext } from 'react';
 import { Col, Container, Row } from 'react-bootstrap'
 import { RxDot } from "react-icons/rx";
-import { GetContext } from '../../contexts/getContext';
+import { useGetContext } from '../../contexts/getContext'
 
 const SoftSkills = () => {
-  const { esp } = useContext(GetContext)
+  const { esp } = useGetContext()
   const softListEng = ['Teamwork', 'Empathic', 'Active for problem solving', 'Good communication skills', 'Adaptability to changes', 'Proactive', 'Working under demanding conditions' ]
   const softListEsp = ['Trabajo en Equipo', 'Empática', 'Activa para resolución de problemas', 'Buenas habilidades comunicativas', 'Adaptabilidad frente a los cambios', 'Proactiva', 'Trabajo bajo condiciones exigentes']
 

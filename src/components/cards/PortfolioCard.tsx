@@ -1,12 +1,12 @@
+import type { Project } from '../../types/data'
 import { Button, Col, Container, Image, ListGroup, OverlayTrigger, Row, Tooltip } from 'react-bootstrap'
 import { IoCalendarOutline } from "react-icons/io5";
 import { FiExternalLink } from "react-icons/fi";
 import { FaCode } from "react-icons/fa6";
-import { useContext } from 'react';
-import { GetContext } from '../../contexts/getContext';
+import { useGetContext } from '../../contexts/getContext'
 
-const PortfolioCard = (project) => {
-  const { esp } = useContext(GetContext)
+const PortfolioCard = (project: Project) => {
+  const { esp } = useGetContext()
   return (
     <div>
       <Container id='portCard'>

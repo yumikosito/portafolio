@@ -1,10 +1,9 @@
-import { useContext } from 'react'
 import { Col, Container, Row } from 'react-bootstrap'
 import ExperienceCard from '../components/cards/ExperienceCard'
-import { GetContext } from '../contexts/getContext'
+import { useGetContext } from '../contexts/getContext'
 
 const Experience = () => {
-  const { exps, esp } = useContext(GetContext)
+  const { exps, esp } = useGetContext()
   
   return (
     <div id='experience'>

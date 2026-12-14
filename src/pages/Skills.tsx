@@ -3,11 +3,10 @@ import { Container } from 'react-bootstrap'
 import TechSkills from '../components/skills/TechSkills';
 import LangSkills from '../components/skills/LangSkills';
 import SoftSkills from '../components/skills/SoftSkills';
-import { useContext } from 'react';
-import { GetContext } from '../contexts/getContext';
+import { useGetContext } from '../contexts/getContext'
 
 const Skills = () => {
-  const{ esp } = useContext(GetContext)
+  const{ esp } = useGetContext()
   return (
     <div id='skills' >
       <Container className='my-2 py-3'>

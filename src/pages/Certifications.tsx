@@ -1,10 +1,9 @@
-import { useContext } from 'react'
 import CertificationCard from '../components/cards/CertificationCard'
 import { Accordion, Col, Container, Row } from 'react-bootstrap'
-import { GetContext } from '../contexts/getContext'
+import { useGetContext } from '../contexts/getContext'
 
 const Certifications = () => {
-  const { certs, esp } = useContext(GetContext)
+  const { certs, esp } = useGetContext()
   return (
     <div>
       <Container className='mt-2 py-2' id='certifications'>
