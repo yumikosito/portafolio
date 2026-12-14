@@ -1,6 +1,5 @@
 import type { Education } from '../../types/data'
 import { ButtonGroup, Col, Container, Dropdown, DropdownButton, Image, Row } from 'react-bootstrap'
-import { Link } from 'react-router-dom';
 
 const EducationCard = (education: Education) => {
   
@@ -31,7 +30,7 @@ const EducationCard = (education: Education) => {
                     >
                     {
                       education.certs.items.map((item,index) => (
-                        <Dropdown.Item as={Link} key={index} to={item.url} target="_blank">{item.name}</Dropdown.Item>
+                        <Dropdown.Item key={index} href={item.url} target="_blank" rel="noopener noreferrer">{item.name}</Dropdown.Item>
                       ))
                     }
                   </DropdownButton>

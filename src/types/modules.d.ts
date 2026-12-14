@@ -17,18 +17,3 @@ declare module 'react-on-screen' {
   const TrackVisibility: ComponentType<TrackVisibilityProps>
   export default TrackVisibility
 }
-
-declare module 'react-router-hash-link' {
-  import type { ForwardRefExoticComponent, RefAttributes } from 'react'
-  import type { LinkProps, NavLinkProps } from 'react-router-dom'
-
-  interface HashLinkExtraProps {
-    smooth?: boolean
-    scroll?: (element: HTMLElement) => void
-    timeout?: number
-    elementId?: string
-  }
-
-  export const HashLink: ForwardRefExoticComponent<LinkProps & HashLinkExtraProps & RefAttributes<HTMLAnchorElement>>
-  export const NavHashLink: ForwardRefExoticComponent<NavLinkProps & HashLinkExtraProps & RefAttributes<HTMLAnchorElement>>
-}
