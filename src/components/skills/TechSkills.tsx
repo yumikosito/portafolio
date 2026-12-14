@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react'
 import type { IconType } from 'react-icons'
 import { Col, Container, Row } from 'react-bootstrap'
-import { FaBootstrap, FaHtml5, FaCss3Alt, FaReact, FaGitAlt, FaNode, FaPython, FaAws, FaDocker } from 'react-icons/fa'
+import { FaBootstrap, FaHtml5, FaCss3Alt, FaReact, FaGitAlt, FaGithub, FaNode, FaPython, FaAws, FaDocker } from 'react-icons/fa'
 import {
   SiJest, SiExpress, SiAdobephotoshop, SiCypress, SiSelenium, SiPostman, SiAppium,
-  SiCucumber, SiPytest, SiTypescript, SiScala, SiMui, SiMongodb, SiBruno, SiClaude,
+  SiCucumber, SiPytest, SiTypescript, SiMui, SiMongodb, SiBruno, SiClaude,
 } from 'react-icons/si'
 import { BiLogoPostgresql } from 'react-icons/bi'
 import { IoLogoFigma, IoLogoJavascript } from 'react-icons/io5'
@@ -40,7 +40,6 @@ const categories: TechCategory[] = [
       { name: 'JavaScript', icon: IoLogoJavascript, color: '#f1df39' },
       { name: 'TypeScript', icon: SiTypescript, color: '#3178c6' },
       { name: 'Python', icon: FaPython, color: '#3061a0' },
-      { name: 'Scala', icon: SiScala, color: '#dc322f' },
       { name: 'SQL', icon: TbSql, color: '#e38c00' },
       { name: 'HTML', icon: FaHtml5, color: '#df6b0c' },
       { name: 'CSS', icon: FaCss3Alt, color: '#2e6aec' },
@@ -74,7 +73,6 @@ const categories: TechCategory[] = [
       { name: 'Behave', icon: TbTestPipe, color: '#2e8b57' },
       { name: 'Pytest', icon: SiPytest, color: '#b8dd30' },
       { name: 'Jest', icon: SiJest, color: '#d84a31' },
-      { name: 'SuperTest', icon: TbApi, color: '#68027c' },
     ],
   },
   {
@@ -84,7 +82,6 @@ const categories: TechCategory[] = [
       { name: 'Postman', icon: SiPostman, color: '#db7028' },
       { name: 'Bruno', icon: SiBruno, color: '#f4aa41' },
       { name: 'SuperTest', icon: TbApi, color: '#68027c' },
-      { name: 'Pytest', icon: SiPytest, color: '#b8dd30' },
       { name: 'REST APIs', icon: AiOutlineApi, color: '#6ba539' },
     ],
   },
@@ -93,6 +90,7 @@ const categories: TechCategory[] = [
     eng: 'Tools and Methods',
     items: [
       { name: 'Git', icon: FaGitAlt, color: '#ec5813' },
+      { name: 'GitHub', icon: FaGithub, color: '#181717' },
       { name: 'Figma', icon: IoLogoFigma, color: '#50db8a' },
       { name: 'Photoshop', icon: SiAdobephotoshop, color: '#311b92' },
       { name: 'Microsoft Office', icon: TbBrandOffice, color: '#e95d0b' },
